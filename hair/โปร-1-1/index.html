@@ -67,6 +67,7 @@ f.src=v.dataset.embed;f.allow='autoplay; encrypted-media; fullscreen; picture-in
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('.cp-copy');if(!b)return;var c=b.dataset.code;(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).catch(function(){var t=document.createElement('textarea');t.value=c;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove()});b.classList.add('ok');b.querySelector('i').textContent='คัดลอกแล้ว ✓';setTimeout(function(){b.classList.remove('ok');b.querySelector('i').textContent='คัดลอก'},2000);if(typeof gtag=='function')gtag('event','coupon_copy',{code:c,page_path_slug:location.pathname})});
 (function(){var d=new Date(Date.now()+7*36e5).toISOString().slice(0,10);
 document.querySelectorAll('.tk[data-end],.mt[data-end]').forEach(function(t){if(t.dataset.end<d)t.hidden=true});
+document.querySelectorAll('.tk-group').forEach(function(g){var n=g.querySelectorAll('.tk:not([hidden])').length,s=g.querySelector('.cp-n');if(s)s.textContent=n;if(!n)g.hidden=true});
 document.querySelectorAll('.promo-bar[data-ps]').forEach(function(b){var ps=b.dataset.ps,pe=b.dataset.pe;b.hidden=!((!ps||ps<=d)&&(!pe||d<=pe))});
 document.querySelectorAll('.pcount').forEach(function(s){var ps=s.dataset.ps,pe=s.dataset.pe,dy=s.dataset.day;if(!dy||!ps)return;if(d<ps){s.textContent='เร็ว ๆ นี้';return}if(d>pe){s.textContent='ใช้ซ้ำได้ทุกปี';return}
 s.textContent=d<dy?'อีก '+Math.round((Date.parse(dy)-Date.parse(d))/864e5)+' วัน':'กำลังจัดโปร'})})();
